@@ -21,3 +21,8 @@ dependency-reduced-pom.xml
 /MMOItems-Paper/build/
 /MMOItems-Dist/build/
 .gradle/
+
+# Gradle outputs (explicit, root + modules)
+/build/
+/target/
+/.gradle/
