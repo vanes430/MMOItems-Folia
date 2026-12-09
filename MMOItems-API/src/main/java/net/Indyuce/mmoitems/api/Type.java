@@ -240,7 +240,9 @@ public class Type implements CooldownObject, PreloadedObject {
 
     @Nullable
     public SkillHandler<?> onLeftClick() {
-        return onLeftClick;
+        // Custom types inherit the parent's click script when they do not define their own
+        // (same inheritance pattern already used for lore format and attack damage types).
+        return onLeftClick != null ? onLeftClick : (parent != null ? parent.onLeftClick() : null);
     }
 
     @Override
@@ -250,17 +252,17 @@ public class Type implements CooldownObject, PreloadedObject {
 
     @Nullable
     public SkillHandler<?> onRightClick() {
-        return onRightClick;
+        return onRightClick != null ? onRightClick : (parent != null ? parent.onRightClick() : null);
     }
 
     @Nullable
     public SkillHandler<?> onAttack() {
-        return onAttack;
+        return onAttack != null ? onAttack : (parent != null ? parent.onAttack() : null);
     }
 
     @Nullable
     public SkillHandler<?> onEntityInteract() {
-        return onEntityInteract;
+        return onEntityInteract != null ? onEntityInteract : (parent != null ? parent.onEntityInteract() : null);
     }
 
     /**
