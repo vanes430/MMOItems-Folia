@@ -17,3 +17,7 @@ MMOItems-Paper.iml
 
 .flattened-pom.xml
 dependency-reduced-pom.xml
+/MMOItems-API/build/
+/MMOItems-Paper/build/
+/MMOItems-Dist/build/
+.gradle/

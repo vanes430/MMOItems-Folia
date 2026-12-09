@@ -12,7 +12,8 @@ import net.Indyuce.mmoitems.util.MMOUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,13 +22,15 @@ public class SlashLuteAttack implements LuteAttackHandler {
 
     @Override
     public void handle(PlayerMetadata caster, double damage, NBTItem nbt, double range, @NotNull Vector weight, @NotNull SoundReader sound, @NotNull ProjectileParticlesData projParticle) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        final Location startLoc = caster.getPlayer().getLocation().add(0, 1.3, 0);
+        Runnable body = new Runnable() {
             final Vector vec = caster.getPlayer().getEyeLocation().getDirection();
-            final Location loc = caster.getPlayer().getLocation().add(0, 1.3, 0);
+            final Location loc = startLoc;
             double ti = 1;
 
             public void run() {
-                if ((ti += .6) > 5) cancel();
+                if ((ti += .6) > 5) if (task[0] != null) task[0].cancel();
 
                 sound.play(loc, 2, (float) (.5 + ti / range));
                 for (int k = -30; k < 30; k += 3)
@@ -39,7 +42,8 @@ public class SlashLuteAttack implements LuteAttackHandler {
                         projParticle.shootParticle(loc.clone().add(loc.getDirection().multiply(1.5 * ti)));
                     }
             }
-        }.runTaskTimer(MMOItems.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MMOItems.plugin, startLoc, scheduled -> body.run(), 1, 1);
 
         for (Entity entity : MMOUtils.getNearbyChunkEntities(caster.getPlayer().getLocation()))
             if (entity.getLocation().distanceSquared(caster.getPlayer().getLocation()) < 40

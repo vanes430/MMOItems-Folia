@@ -102,7 +102,8 @@ public class UseItem {
 
         if (!command.hasDelay()) dispatchCommand(parsedCommand, command.isConsoleCommand(), command.hasOpPerms());
         else
-            Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> dispatchCommand(parsedCommand, command.isConsoleCommand(), command.hasOpPerms()), (long) command.getDelay() * 20);
+            player.getScheduler().runDelayed(MMOItems.plugin, task -> dispatchCommand(parsedCommand, command.isConsoleCommand(), command.hasOpPerms()), () -> {
+            }, Math.max(1, (long) command.getDelay() * 20));
     }
 
     /**

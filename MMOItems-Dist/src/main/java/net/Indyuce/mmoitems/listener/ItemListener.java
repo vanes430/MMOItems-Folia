@@ -66,7 +66,7 @@ public class ItemListener implements Listener {
         final ItemStack originalResult = inv.getResult();
 
         inv.setResult(air);
-        Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> {
+        player.getScheduler().runDelayed(MMOItems.plugin, task -> {
             List<ItemStack> items = Arrays.stream(inv.getMatrix())
                     .filter(Objects::nonNull)
                     .filter(itemStack -> !itemStack.getType().isAir())
@@ -114,6 +114,7 @@ public class ItemListener implements Listener {
                 inv.setResult(durabilityItem.toItem());
             }
             player.updateInventory();
+        }, () -> {
         }, 1);
     }
 

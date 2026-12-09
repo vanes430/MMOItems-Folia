@@ -147,7 +147,7 @@ public class RecipeManager implements Reloadable {
         ffp.sendTo(FriendlyFeedbackCategory.FAILURE, MMOItems.getConsole());
 
         // Load legacy recipes onto Bukkit System
-        Bukkit.getScheduler().runTask(MMOItems.plugin, () -> getBukkitRecipes().forEach(Bukkit::addRecipe));
+        Bukkit.getGlobalRegionScheduler().execute(MMOItems.plugin, () -> getBukkitRecipes().forEach(Bukkit::addRecipe));
     }
 
     @Deprecated
@@ -207,7 +207,7 @@ public class RecipeManager implements Reloadable {
      * Unregisters bukkit and MythicLib recipes and loads everything again.
      */
     public void reload() {
-        Bukkit.getScheduler().runTask(MMOItems.plugin, () -> {
+        Bukkit.getGlobalRegionScheduler().execute(MMOItems.plugin, () -> {
 
             // Remove all recipes
             for (NamespacedKey recipe : getNamespacedKeys()) {

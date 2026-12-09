@@ -34,7 +34,12 @@ public class MMOItemsBukkit {
         if (!plugin.getConfig().getBoolean("soulbound.can-drop"))
             Bukkit.getPluginManager().registerEvents(new SoulboundNoDrop(), plugin);
 
-        Bukkit.getScheduler().runTaskTimer(plugin, () -> PlayerData.getLoaded().forEach(this::tickOnline), 100, 20);
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> PlayerData.getLoaded().forEach(playerData -> {
+            var onlinePlayer = playerData.getPlayer();
+            if (onlinePlayer != null)
+                onlinePlayer.getScheduler().run(plugin, scheduled -> tickOnline(playerData), () -> {
+                });
+        }), 100, 20);
     }
 
     public static MMOItemsBukkit bukkitBootstrap(MMOItems plugin) {

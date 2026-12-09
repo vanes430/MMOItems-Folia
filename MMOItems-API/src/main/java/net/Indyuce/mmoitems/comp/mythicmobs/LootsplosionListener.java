@@ -17,7 +17,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -72,13 +72,14 @@ public class LootsplosionListener implements Listener {
             item.setVelocity(randomVector());
 
             if (colored)
-                Bukkit.getScheduler().runTask(MMOItems.plugin, () -> {
+                item.getScheduler().run(MMOItems.plugin, task -> {
                     NBTItem nbt = MythicLib.plugin.getVersion().getWrapper().getNBTItem(item.getItemStack());
                     if (nbt.hasTag("MMOITEMS_TIER")) {
                         ItemTier tier = MMOItems.plugin.getTiers().get(nbt.getString("MMOITEMS_TIER"));
                         if (tier.hasColor())
                             new LootColor(item, tier.getColor());
                     }
+                }, () -> {
                 });
         }
     }
@@ -89,7 +90,8 @@ public class LootsplosionListener implements Listener {
         return new Vector(Math.cos(RANDOM.nextDouble() * Math.PI * 2) * offset, height, Math.sin(RANDOM.nextDouble() * Math.PI * 2) * offset);
     }
 
-    public class LootColor extends BukkitRunnable {
+    public class LootColor implements Runnable {
+        private ScheduledTask task;
         private final Item item;
         private final Color color;
 
@@ -99,13 +101,14 @@ public class LootsplosionListener implements Listener {
             this.item = item;
             this.color = MMOUtils.toRGB(color);
 
-            runTaskTimer(MMOItems.plugin, 0, 1);
+            this.task = item.getScheduler().runAtFixedRate(MMOItems.plugin, scheduled -> run(), () -> {
+            }, 1, 1);
         }
 
         @Override
         public void run() {
             if (j++ > 100 || item.isDead() || item.isOnGround()) {
-                cancel();
+                if (task != null) task.cancel();
                 return;
             }
 

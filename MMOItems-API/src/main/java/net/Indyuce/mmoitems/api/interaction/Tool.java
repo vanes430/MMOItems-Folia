@@ -21,7 +21,8 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -70,7 +71,8 @@ public class Tool extends Weapon {
 
         if (getNBTItem().getBoolean("MMOITEMS_BOUNCING_CRACK") && !getPlayerData().isOnCooldown(PlayerData.CooldownType.BOUNCING_CRACK)) {
             getPlayerData().applyCooldown(PlayerData.CooldownType.BOUNCING_CRACK, 1);
-            new BukkitRunnable() {
+            ScheduledTask[] task = new ScheduledTask[1];
+            Runnable body = new Runnable() {
                 final Vector globalDirection = player.getEyeLocation().getDirection();
                 final Vector point1 = block.getLocation().add(.5, .5, .5).toVector();
                 final Vector point2 = point1.clone().add(globalDirection);
@@ -87,7 +89,7 @@ public class Tool extends Weapon {
                 private static final int BLOCKS_BROKEN = 4;
 
                 public void run() {
-                    if (++j >= BLOCKS_BROKEN) cancel();
+                    if (++j >= BLOCKS_BROKEN && task[0] != null) task[0].cancel();
 
                     curr = findBestBlock();
                     if (curr.getType() == Material.AIR || MMOItems.plugin.getLanguage().isBlacklisted(curr.getType()))
@@ -96,7 +98,7 @@ public class Tool extends Weapon {
                     BlockBreakEvent breakEvent = new BouncingCrackBlockBreakEvent(curr, player);
                     Bukkit.getPluginManager().callEvent(breakEvent);
                     if (breakEvent.isCancelled()) {
-                        cancel();
+                        if (task[0] != null) task[0].cancel();
                         return;
                     }
 
@@ -127,7 +129,8 @@ public class Tool extends Weapon {
                     return dist(center, point1, point2) - products[candidate.ordinal()];
                 }
 
-            }.runTaskTimer(MMOItems.plugin, 0, 1);
+            };
+            task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MMOItems.plugin, block.getLocation(), scheduled -> body.run(), 1, 1);
         }
 
         return cancel;

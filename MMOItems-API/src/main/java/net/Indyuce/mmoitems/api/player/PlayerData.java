@@ -84,7 +84,12 @@ public class PlayerData extends SynchronizedDataHolder {
     }
 
     public void resolveModifiersLater() {
-        Bukkit.getScheduler().scheduleSyncDelayedTask(MMOItems.plugin, inventoryResolver::resolveModifiers);
+        var onlinePlayer = getMMOPlayerData().isOnline() ? getMMOPlayerData().getPlayer() : null;
+        if (onlinePlayer != null)
+            onlinePlayer.getScheduler().runDelayed(MMOItems.plugin, task -> inventoryResolver.resolveModifiers(), () -> {
+            }, 1);
+        else
+            Bukkit.getGlobalRegionScheduler().runDelayed(MMOItems.plugin, task -> inventoryResolver.resolveModifiers(), 1);
     }
 
     /**

@@ -12,7 +12,8 @@ import net.Indyuce.mmoitems.util.MMOUtils;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -23,19 +24,21 @@ public class WaveLuteAttack implements LuteAttackHandler {
 
     @Override
     public void handle(PlayerMetadata caster, double damage, NBTItem nbt, double range, @NotNull Vector weight, @NotNull SoundReader sound, @NotNull ProjectileParticlesData projParticle) {
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        final Location startLoc = caster.getPlayer().getEyeLocation();
+        Runnable body = new Runnable() {
             final Vector vec = caster.getPlayer().getEyeLocation().getDirection().multiply(.4);
-            final Location loc = caster.getPlayer().getEyeLocation();
+            final Location loc = startLoc;
             int ti = 0;
 
             public void run() {
-                if (ti++ > range) cancel();
+                if (ti++ > range) if (task[0] != null) task[0].cancel();
 
                 List<Entity> entities = MMOUtils.getNearbyChunkEntities(loc);
                 for (int j = 0; j < 3; j++) {
                     loc.add(vec.add(weight));
                     if (loc.getBlock().getType().isSolid()) {
-                        cancel();
+                        if (task[0] != null) task[0].cancel();
                         break;
                     }
 
@@ -49,12 +52,13 @@ public class WaveLuteAttack implements LuteAttackHandler {
                     for (Entity target : entities)
                         if (UtilityMethods.canTarget(caster.getPlayer(), loc, target, InteractionType.OFFENSE_ACTION)) {
                             caster.attack((LivingEntity) target, damage, DamageType.WEAPON, DamageType.MAGIC, DamageType.PROJECTILE);
-                            cancel();
+                            if (task[0] != null) task[0].cancel();
                             return;
                         }
                 }
             }
-        }.runTaskTimer(MMOItems.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MMOItems.plugin, startLoc, scheduled -> body.run(), 1, 1);
     }
 }
 

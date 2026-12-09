@@ -5,9 +5,10 @@ import io.lumine.mythic.lib.gson.JsonParser;
 import io.lumine.mythic.lib.player.particle.ParticleInformation;
 import net.Indyuce.mmoitems.MMOItems;
 import org.bukkit.entity.AbstractArrow;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
-public class ArrowParticles extends BukkitRunnable {
+public class ArrowParticles implements Runnable {
+    private ScheduledTask task;
     private final AbstractArrow arrow;
     private final ParticleInformation particleInfo;
 
@@ -15,13 +16,14 @@ public class ArrowParticles extends BukkitRunnable {
         this.arrow = arrow;
         this.particleInfo = ParticleInformation.fromJson(JsonParser.parseString(item.getString("MMOITEMS_ARROW_PARTICLES")).getAsJsonObject());
 
-        runTaskTimer(MMOItems.plugin, 0, 1);
+        this.task = arrow.getScheduler().runAtFixedRate(MMOItems.plugin, scheduled -> run(), () -> {
+        }, 1, 1);
     }
 
     @Override
     public void run() {
         if (arrow.isDead() || arrow.isOnGround()) {
-            cancel();
+            if (task != null) task.cancel();
             return;
         }
 

@@ -18,7 +18,8 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.scheduler.BukkitRunnable;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
+import org.bukkit.Bukkit;
 import org.bukkit.util.Vector;
 import org.jetbrains.annotations.NotNull;
 
@@ -59,14 +60,16 @@ public class Lute extends Weapon implements LegacyWeapon {
         }
 
         // Basic lute attack
-        new BukkitRunnable() {
+        ScheduledTask[] task = new ScheduledTask[1];
+        final Location startLoc = getPlayer().getEyeLocation();
+        Runnable body = new Runnable() {
             final Vector vec = getPlayer().getEyeLocation().getDirection().multiply(.4);
-            final Location loc = getPlayer().getEyeLocation();
+            final Location loc = startLoc;
             int ti = 0;
 
             public void run() {
                 if (ti++ > range)
-                    cancel();
+                    if (task[0] != null) task[0].cancel();
 
                 // Display custom particle
                 projParticle.shootParticle(loc);
@@ -79,18 +82,19 @@ public class Lute extends Weapon implements LegacyWeapon {
                 for (int j = 0; j < 3; j++) {
                     loc.add(vec.add(weight));
                     if (loc.getBlock().getType().isSolid()) {
-                        cancel();
+                        if (task[0] != null) task[0].cancel();
                         break;
                     }
 
                     for (Entity target : entities)
                         if (UtilityMethods.canTarget(getPlayer(), loc, target, InteractionType.OFFENSE_ACTION)) {
                             stats.attack((LivingEntity) target, attackDamage, DamageType.WEAPON, DamageType.MAGIC, DamageType.PROJECTILE);
-                            cancel();
+                            if (task[0] != null) task[0].cancel();
                             return;
                         }
                 }
             }
-        }.runTaskTimer(MMOItems.plugin, 0, 1);
+        };
+        task[0] = Bukkit.getRegionScheduler().runAtFixedRate(MMOItems.plugin, startLoc, scheduled -> body.run(), 1, 1);
     }
 }

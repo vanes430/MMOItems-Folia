@@ -32,7 +32,8 @@ public class ChatEdition extends PlayerInputHandler implements Listener {
 	public void a(AsyncPlayerChatEvent event) {
 		if (getPlayer() != null && event.getPlayer().equals(getPlayer())) {
 			event.setCancelled(true);
-			Bukkit.getScheduler().runTask(MMOItems.plugin, () -> registerInput(event.getMessage()));
+			getPlayer().getScheduler().run(MMOItems.plugin, task -> registerInput(event.getMessage()), () -> {
+			});
 		}
 	}
 

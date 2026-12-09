@@ -225,12 +225,12 @@ public class MMOItemsArrowVolleyMechanic extends SkillMechanic implements ITarge
         }
 
         // Remove after delay
-        Bukkit.getScheduler().scheduleSyncDelayedTask(MMOItems.plugin, () -> {
-            for (Arrow a : arrowList) {
-                a.remove();
-            }
+        Bukkit.getGlobalRegionScheduler().runDelayed(MMOItems.plugin, task -> {
+            for (Arrow a : arrowList)
+                a.getScheduler().run(MMOItems.plugin, scheduled -> a.remove(), () -> {
+                });
             arrowList.clear();
-        }, removeDelay);
+        }, Math.max(1, removeDelay));
     }
 
     static boolean syncEventBlock;

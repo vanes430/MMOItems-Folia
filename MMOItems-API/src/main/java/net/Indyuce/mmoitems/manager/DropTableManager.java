@@ -119,7 +119,7 @@ public class DropTableManager implements Listener, Reloadable {
 				if (called.isCancelled())
 					return;
 
-				Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> {
+				Bukkit.getRegionScheduler().runDelayed(MMOItems.plugin, block.getLocation(), task -> {
 					for (ItemStack drop : drops)
 						UtilityMethods.dropItemNaturally(block.getLocation(), drop);
 				}, 2);
@@ -135,7 +135,7 @@ public class DropTableManager implements Listener, Reloadable {
 			if (called.isCancelled())
 				return;
 
-			Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> {
+			Bukkit.getRegionScheduler().runDelayed(MMOItems.plugin, block.getLocation(), task -> {
 				for (ItemStack drop : drops)
 					UtilityMethods.dropItemNaturally(block.getLocation(), drop);
 			}, 2);

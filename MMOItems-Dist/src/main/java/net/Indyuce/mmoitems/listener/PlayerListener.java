@@ -64,9 +64,10 @@ public class PlayerListener implements Listener {
          * and no dupes will be caused, and if a plugin adds items, they will be
          * included and downgraded. I think that's reasonable behaviour.
          */
-        Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> {
+        event.getEntity().getScheduler().runDelayed(MMOItems.plugin, task -> {
             if (!playerData.isOnline()) return;
             DeathDowngrading.playerDeathDowngrade(playerData, event.getEntity());
+        }, () -> {
         }, 3L);
     }
 

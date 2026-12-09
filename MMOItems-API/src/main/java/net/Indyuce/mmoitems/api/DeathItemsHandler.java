@@ -77,7 +77,9 @@ public class DeathItemsHandler {
      */
     public static void readAndRemove(@NotNull Player player) {
         final @Nullable DeathItemsHandler handler = PLAYER_INFO.remove(player.getUniqueId());
-        if (handler != null) Bukkit.getScheduler().runTaskLater(MMOItems.plugin, () -> handler.giveItems(player), 10);
+        if (handler != null)
+            player.getScheduler().runDelayed(MMOItems.plugin, task -> handler.giveItems(player), () -> {
+            }, 10);
     }
 
     /**

@@ -52,7 +52,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitRunnable;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -201,10 +200,11 @@ public class MMOItems extends MMOPlugin {
          * allows now to use a glitchy itemEquipEvent. Must be called after
          * loading the config since it checks for a config option
          */
-        Bukkit.getScheduler().runTaskTimer(this, () -> {
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(this, task -> {
             for (Player player : Bukkit.getOnlinePlayers())
-                PlayerData.get(player).resolveInventory();
-        }, 100, getConfig().getInt("inventory-update-delay"));
+                player.getScheduler().run(this, scheduled -> PlayerData.get(player).resolveInventory(), () -> {
+                });
+        }, 100, Math.max(1, getConfig().getInt("inventory-update-delay")));
 
         PluginUtils.isDependencyPresent("mcMMO", unused -> Bukkit.getPluginManager().registerEvents(new McMMONonRPGHook(), this));
 
@@ -222,16 +222,14 @@ public class MMOItems extends MMOPlugin {
         PluginUtils.hookDependencyIfPresent("AdvancedEnchantments", true, plugin -> Bukkit.getPluginManager().registerEvents(new AdvancedEnchantmentsHook(), this));
         PluginUtils.hookDependencyIfPresent("PlaceholderAPI", true, unused -> new MMOItemsPlaceholders().register());
 
-        PluginUtils.hookDependencyIfPresent("BossShopPro", true, plugin -> new BukkitRunnable() {
-            public void run() {
+        PluginUtils.hookDependencyIfPresent("BossShopPro", true, plugin -> Bukkit.getGlobalRegionScheduler().runDelayed(this, task -> {
                 //noinspection ProhibitedExceptionCaught
                 try {
                     new MMOItemsRewardTypes().register();
                 } catch (NullPointerException ignored) {
                     getLogger().log(Level.SEVERE, "Could not Hook onto BossShopPro");
                 }
-            }
-        }.runTaskLater(this, 1L));
+        }, 1L));
 
 		/*if (Bukkit.getPluginManager().getPlugin("Denizen") != null) {
 			new DenizenHook();
