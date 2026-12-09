@@ -28,7 +28,10 @@ dependencies {
     }
     compileOnly(libs.phatloots) { isTransitive = false }
     compileOnly(libs.placeholderapi) { isTransitive = false }
-    compileOnly(libs.mythic.dist) { isTransitive = false }
+    // Selective MythicMobs API jar extracted from the premium 5.12.1 jar
+    // (see tools/extract-mythicmobs-api.py) - compile-only, provided by the
+    // MythicMobs plugin itself at runtime.
+    compileOnly(files("../libs/mythicmobs-api-slim.jar"))
     compileOnly(libs.worldguard.bukkit) {
         isTransitive = false
         artifact { classifier = "dist" }

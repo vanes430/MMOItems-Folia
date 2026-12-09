@@ -14,7 +14,6 @@ oraxen = "1.189.0"
 auraskills = "2.2.0"
 phatloots = "4.2.3"
 placeholderapi = "2.11.6"
-mythicmobs = "5.7.1"
 worldguard = "7.0.12"
 worldedit = "7.3.9-beta"
 vault = "1.7"
@@ -48,7 +47,6 @@ oraxen = { module = "io.th0rgal:oraxen", version.ref = "oraxen" }
 auraskills-api-bukkit = { module = "dev.aurelium:auraskills-api-bukkit", version.ref = "auraskills" }
 phatloots = { module = "com.github.RednedEpic:PhatLoots", version.ref = "phatloots" }
 placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
-mythic-dist = { module = "io.lumine:Mythic-Dist", version.ref = "mythicmobs" }
 worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
 worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.ref = "worldedit" }
 vault = { module = "com.github.MilkBowl:VaultAPI", version.ref = "vault" }
