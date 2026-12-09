@@ -1,0 +1,71 @@
+# Single source of truth for dependency versions.
+# MMOItems is built for exactly one target: Canvas 26.1.2 (Folia),
+# against our MythicLib-Folia fork published to Maven local.
+
+[versions]
+canvasApi = "26.1.2.build.+"
+mythiclib = "1.7.1-SNAPSHOT"
+annotations = "24.0.0"
+mmocoreApi = "1.12.1-SNAPSHOT"
+mmoinventoryApi = "2.0-SNAPSHOT"
+mythicenchants = "0.1.0-SNAPSHOT"
+nexo = "1.0.0"
+oraxen = "1.189.0"
+auraskills = "2.2.0"
+phatloots = "4.2.3"
+placeholderapi = "2.11.6"
+mythicmobs = "5.7.1"
+worldguard = "7.0.12"
+worldedit = "7.3.9-beta"
+vault = "1.7"
+fabled = "1.0.4-R0.89-SNAPSHOT"
+aeapi = "8.7.4"
+bossshop = "2.0.9"
+heroes = "1.9.22"
+mcmmo = "2.1.228"
+mcrpg = "1.1.2"
+rpl = "3.9.30"
+skills = "12.3.5"
+skillspro = "18.9.0.1"
+battlelevels = "6.9.1"
+trhologram = "2.2"
+racesandclasses = "1.2.6"
+aureliumskills = "1.2.8"
+crazyenchantments = "1.8-db9"
+citizens = "2.0.41-SNAPSHOT"
+junit = "5.9.1"
+junitPlatform = "1.9.1"
+
+[libraries]
+canvas-api = { module = "io.canvasmc.canvas:canvas-api", version.ref = "canvasApi" }
+mythiclib-dist = { module = "io.lumine:MythicLib-dist", version.ref = "mythiclib" }
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+mmocore-api = { module = "net.Indyuce:MMOCore-API", version.ref = "mmocoreApi" }
+mmoinventory-api = { module = "net.Indyuce:MMOInventory-API", version.ref = "mmoinventoryApi" }
+mythicenchants-dist = { module = "io.lumine:MythicEnchants-Dist", version.ref = "mythicenchants" }
+nexo = { module = "com.nexomc:nexo", version.ref = "nexo" }
+oraxen = { module = "io.th0rgal:oraxen", version.ref = "oraxen" }
+auraskills-api-bukkit = { module = "dev.aurelium:auraskills-api-bukkit", version.ref = "auraskills" }
+phatloots = { module = "com.github.RednedEpic:PhatLoots", version.ref = "phatloots" }
+placeholderapi = { module = "me.clip:placeholderapi", version.ref = "placeholderapi" }
+mythic-dist = { module = "io.lumine:Mythic-Dist", version.ref = "mythicmobs" }
+worldguard-bukkit = { module = "com.sk89q.worldguard:worldguard-bukkit", version.ref = "worldguard" }
+worldedit-bukkit = { module = "com.sk89q.worldedit:worldedit-bukkit", version.ref = "worldedit" }
+vault = { module = "com.github.MilkBowl:VaultAPI", version.ref = "vault" }
+fabled = { module = "studio.magemonkey:fabled", version.ref = "fabled" }
+ae-api = { module = "net.advancedplugins:ae.api", version.ref = "aeapi" }
+bossshop = { module = "org.black_ixx:BossShop", version.ref = "bossshop" }
+heroes = { module = "com.herocraftonline:Heroes", version.ref = "heroes" }
+mcmmo = { module = "com.gmail.nossr50:mcMMO", version.ref = "mcmmo" }
+mcrpg = { module = "us.eunoians:McRPG", version.ref = "mcrpg" }
+rpl = { module = "me.baks:rpl", version.ref = "rpl" }
+skills = { module = "me.leothepro555:skills", version.ref = "skills" }
+skillspro = { module = "org.skills.main:SkillsPro", version.ref = "skillspro" }
+battlelevels = { module = "me.robin:BattleLevels", version.ref = "battlelevels" }
+trhologram = { module = "me.arasple.mc:TrHologram", version.ref = "trhologram" }
+racesandclasses = { module = "de.tobiyas:RacesAndClasses", version.ref = "racesandclasses" }
+aureliumskills = { module = "com.archyx:AureliumSkills", version.ref = "aureliumskills" }
+crazyenchantments = { module = "me.badbones69:crazyenchantments", version.ref = "crazyenchantments" }
+citizensapi = { module = "net.citizensnpcs:citizensapi", version.ref = "citizens" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitPlatform" }

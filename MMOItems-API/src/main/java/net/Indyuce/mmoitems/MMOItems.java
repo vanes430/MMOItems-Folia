@@ -159,9 +159,6 @@ public class MMOItems extends MMOPlugin {
             if (getConfig().getBoolean("lootsplosion.enabled"))
                 Bukkit.getPluginManager().registerEvents(new LootsplosionListener(), this);
         });
-        PluginUtils.hookDependencyIfPresent("ItemsAdder", true, unused -> {
-            new ItemsAdderCompatibility();
-        });
         PluginUtils.hookDependencyIfPresent("Oraxen", true, unused -> {
             new OraxenCompatibility();
         });
