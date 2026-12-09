@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.MMOLineConfig;
 import io.lumine.mythic.lib.api.item.NBTItem;
@@ -42,12 +44,12 @@ public class CraftingManager implements Reloadable {
      * ingredient matches, the item is considered as a vanilla item.
      */
     private final List<IngredientType<?>> ingredients = new ArrayList<>();
-    private final Map<String, Function<ConfigObject, RecipeOutput>> outputTypes = new HashMap<>();
-    private final Map<String, LoadedCraftingObject<Condition>> conditions = new HashMap<>();
-    private final Map<String, LoadedCraftingObject<Trigger>> triggers = new HashMap<>();
+    private final Map<String, Function<ConfigObject, RecipeOutput>> outputTypes = new ConcurrentHashMap<>();
+    private final Map<String, LoadedCraftingObject<Condition>> conditions = new ConcurrentHashMap<>();
+    private final Map<String, LoadedCraftingObject<Trigger>> triggers = new ConcurrentHashMap<>();
 
-    private final Map<String, CraftingStation> stations = new HashMap<>();
-    private final Map<String, CraftingStationCommand> stationCommands = new HashMap<>();
+    private final Map<String, CraftingStation> stations = new ConcurrentHashMap<>();
+    private final Map<String, CraftingStationCommand> stationCommands = new ConcurrentHashMap<>();
 
     public CraftingManager() {
 

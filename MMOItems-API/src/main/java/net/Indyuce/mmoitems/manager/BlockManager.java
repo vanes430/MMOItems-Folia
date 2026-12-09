@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.ItemStats;
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.Type;
@@ -50,13 +52,13 @@ public class BlockManager implements Reloadable {
 	/*
 	 * maps the custom block id to the custom block instance
 	 */
-	private final Map<Integer, CustomBlock> customBlocks = new HashMap<>();
+	private final Map<Integer, CustomBlock> customBlocks = new ConcurrentHashMap<>();
 
 	/*
 	 * maps the mushroomState unique ID to the MMOItems custom block. can also
 	 * be used to check if a mushroom state is being used by MMOItems or not.
 	 */
-	private final Map<Integer, CustomBlock> mushroomStateValue = new HashMap<>();
+	private final Map<Integer, CustomBlock> mushroomStateValue = new ConcurrentHashMap<>();
 
 	public BlockManager() {
 		reload();

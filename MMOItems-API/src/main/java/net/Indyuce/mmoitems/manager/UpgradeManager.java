@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.ConfigFile;
 import net.Indyuce.mmoitems.api.UpgradeTemplate;
@@ -13,7 +15,7 @@ import java.util.Map;
 import java.util.logging.Level;
 
 public class UpgradeManager implements Reloadable {
-	private final Map<String, UpgradeTemplate> templates = new HashMap<>();
+	private final Map<String, UpgradeTemplate> templates = new ConcurrentHashMap<>();
 
 	public UpgradeManager() {
 		reload();

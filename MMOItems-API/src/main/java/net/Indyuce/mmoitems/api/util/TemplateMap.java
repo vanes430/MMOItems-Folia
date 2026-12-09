@@ -1,5 +1,9 @@
 package net.Indyuce.mmoitems.api.util;
 
+import java.util.Collections;
+
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.api.Type;
 import io.lumine.mythic.lib.util.lang3.Validate;
 import org.jetbrains.annotations.NotNull;
@@ -20,7 +24,7 @@ import java.util.function.Consumer;
  *            template
  */
 public class TemplateMap<C> {
-	private final Map<Type, Submap> typeMap = new HashMap<>();
+	private final Map<Type, Submap> typeMap = new ConcurrentHashMap<>();
 
 	/**
 	 * @param type
@@ -87,14 +91,24 @@ public class TemplateMap<C> {
 	 * @param action
 	 *            Action performed for every registered template
 	 */
-	public void forEach(@NotNull Consumer<C> action) { typeMap.values().forEach(submap -> submap.idMap.values().forEach(action)); }
+	public void forEach(@NotNull Consumer<C> action) {
+		for (Submap submap : new ArrayList<>(typeMap.values())) {
+			synchronized (submap.idMap) {
+				new ArrayList<>(submap.idMap.values()).forEach(action);
+			}
+		}
+	}
 
 	/**
 	 * @return Collects all the values registered in this template map.
 	 */
 	@NotNull public Collection<C> collectValues() {
 		Set<C> collected = new HashSet<>();
-		typeMap.values().forEach(submap -> collected.addAll(submap.idMap.values()));
+		for (Submap submap : new ArrayList<>(typeMap.values())) {
+			synchronized (submap.idMap) {
+				collected.addAll(submap.idMap.values());
+			}
+		}
 		return collected;
 	}
 
@@ -105,7 +119,11 @@ public class TemplateMap<C> {
 	 *         specific item type
 	 */
 	@NotNull public Collection<C> collectValues(@NotNull Type type) {
-		return typeMap.containsKey(type) ? typeMap.get(type).idMap.values() : new HashSet<>();
+		var submap = typeMap.get(type);
+		if (submap == null) return new HashSet<>();
+		synchronized (submap.idMap) {
+			return new ArrayList<>(submap.idMap.values());
+		}
 	}
 
 	/**
@@ -122,6 +140,6 @@ public class TemplateMap<C> {
 	 *
 	 */
 	private class Submap {
-		private final Map<String, C> idMap = new LinkedHashMap<>();
+		private final Map<String, C> idMap = Collections.synchronizedMap(new LinkedHashMap<>());
 	}
 }

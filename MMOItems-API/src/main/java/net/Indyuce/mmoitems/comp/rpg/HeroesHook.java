@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.comp.rpg;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import com.herocraftonline.heroes.Heroes;
 import com.herocraftonline.heroes.api.SkillUseInfo;
 import com.herocraftonline.heroes.api.events.ClassChangeEvent;
@@ -41,8 +43,8 @@ import java.util.*;
 
 public class HeroesHook implements Listener, AttackHandler {
     private final Map<SkillType, DamageType> damages = new HashMap<>();
-    private final Map<UUID, Integer> lastMaxMana = new HashMap<>();
-    private final Map<UUID, Integer> lastMaxStamina = new HashMap<>();
+    private final Map<UUID, Integer> lastMaxMana = new ConcurrentHashMap<>();
+    private final Map<UUID, Integer> lastMaxStamina = new ConcurrentHashMap<>();
 
     public static final ItemStat<?, ?>
             MAX_STAMINA = new DoubleStat("MAX_STAMINA", Material.EMERALD, "Max Stamina", new String[]{"Adds stamina to your max stamina bar"}),

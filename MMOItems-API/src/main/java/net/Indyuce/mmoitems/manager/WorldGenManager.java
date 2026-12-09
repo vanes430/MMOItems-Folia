@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.ConfigFile;
 import net.Indyuce.mmoitems.api.block.CustomBlock;
@@ -18,14 +20,14 @@ import java.util.Map;
 import java.util.logging.Level;
 
 public class WorldGenManager implements Reloadable {
-    private final Map<String, WorldGenTemplate> templates = new HashMap<>();
+    private final Map<String, WorldGenTemplate> templates = new ConcurrentHashMap<>();
 
     /*
      * maps a custom block to the world generator template so that it is later
      * easier to access all the blocks which must be placed when generating a
      * world.
      */
-    private final Map<CustomBlock, WorldGenTemplate> assigned = new HashMap<>();
+    private final Map<CustomBlock, WorldGenTemplate> assigned = new ConcurrentHashMap<>();
 
     private WorldGenerationListener listener;
 

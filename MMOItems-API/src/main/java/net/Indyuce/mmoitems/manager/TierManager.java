@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackCategory;
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackProvider;
 import net.Indyuce.mmoitems.MMOItems;
@@ -18,7 +20,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TierManager implements Reloadable{
-	private final Map<String, ItemTier> tiers = new HashMap<>();
+	private final Map<String, ItemTier> tiers = new ConcurrentHashMap<>();
 
 	public TierManager() {
 		reload();

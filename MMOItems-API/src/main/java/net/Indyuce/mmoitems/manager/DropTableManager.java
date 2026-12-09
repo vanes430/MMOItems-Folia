@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.UtilityMethods;
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.util.MMOUtils;
@@ -31,9 +33,9 @@ import java.util.Optional;
 import java.util.logging.Level;
 
 public class DropTableManager implements Listener, Reloadable {
-	private final Map<EntityType, DropTable> monsters = new HashMap<>();
-	private final Map<Material, DropTable> blocks = new HashMap<>();
-	private final Map<Integer, DropTable> customBlocks = new HashMap<>();
+	private final Map<EntityType, DropTable> monsters = new ConcurrentHashMap<>();
+	private final Map<Material, DropTable> blocks = new ConcurrentHashMap<>();
+	private final Map<Integer, DropTable> customBlocks = new ConcurrentHashMap<>();
 
 	public DropTableManager() {
 		reload();

@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.Collections;
+
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.ConfigFile;
 import net.Indyuce.mmoitems.api.Type;
@@ -16,7 +18,7 @@ import java.util.*;
 import java.util.logging.Level;
 
 public class TypeManager {
-    private final Map<String, Type> map = new LinkedHashMap<>();
+    private final Map<String, Type> map = Collections.synchronizedMap(new LinkedHashMap<>());
 
     /**
      * Reloads the type manager. It entirely empties the currently registered
@@ -45,8 +47,7 @@ public class TypeManager {
                     MMOItems.plugin.getLogger().log(Level.SEVERE, "Could not register type '" + id + "': " + exception.getMessage());
                 }
 
-        for (Iterator<Type> iterator = map.values().iterator(); iterator.hasNext(); ) {
-            Type type = iterator.next();
+        for (Type type : getAllSnapshot()) {
 
             try {
                 ConfigurationSection section = config.getConfigurationSection(type.getId());
@@ -55,7 +56,7 @@ public class TypeManager {
                 if (clearBefore) type.getPostLoadAction().performAction();
             } catch (RuntimeException exception) {
                 MMOItems.plugin.getLogger().log(Level.SEVERE, "Could not register type '" + type.getId() + "': " + exception.getMessage());
-                iterator.remove();
+                map.remove(type.getId());
                 continue;
             }
 
@@ -70,7 +71,7 @@ public class TypeManager {
     }
 
     public void postload() {
-        for (Type type : map.values())
+        for (Type type : getAllSnapshot())
             try {
                 type.getPostLoadAction().performAction();
             } catch (RuntimeException exception) {
@@ -110,7 +111,13 @@ public class TypeManager {
     }
 
     public Collection<Type> getAll() {
-        return map.values();
+        return getAllSnapshot();
+    }
+
+    private java.util.List<Type> getAllSnapshot() {
+        synchronized (map) {
+            return new ArrayList<>(map.values());
+        }
     }
 
     /**

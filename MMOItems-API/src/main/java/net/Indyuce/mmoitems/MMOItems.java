@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems;
 
+import java.util.concurrent.CopyOnWriteArrayList;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.api.item.NBTItem;
@@ -71,7 +73,7 @@ public class MMOItems extends MMOPlugin {
     private final TypeManager typeManager = new TypeManager();
     private final ItemManager itemManager = new ItemManager();
     private final PlayerInventoryManager inventory = new PlayerInventoryManager();
-    private final List<EnchantPlugin<?>> enchantPlugins = new ArrayList<>();
+    private final List<EnchantPlugin<?>> enchantPlugins = new CopyOnWriteArrayList<>();
     private final StatManager statManager = new StatManager();
     private final PlayerDataManager playerDataManager = new PlayerDataManager(this);
 

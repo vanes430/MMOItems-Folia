@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.api.crafting;
 
+import java.util.Collections;
+
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.util.PostLoadAction;
 import io.lumine.mythic.lib.util.PreloadedObject;
@@ -30,7 +32,7 @@ public class CraftingStation implements PreloadedObject {
      * This map only contains recipes which are specific to that station,
      * it does not contain the recipes of its parent station (if it exists).
      */
-    private final Map<String, Recipe> recipes = new LinkedHashMap<>();
+    private final Map<String, Recipe> recipes = Collections.synchronizedMap(new LinkedHashMap<>());
 
     /**
      * A station inherits from the recipes of its parent station.
@@ -141,18 +143,20 @@ public class CraftingStation implements PreloadedObject {
      */
     @NotNull
     public Collection<Recipe> getRecipes() {
-        if (parent == null)
-            return recipes.values();
-
-        // Collect recipes from station inheritance tree
-        List<Recipe> collected = new ArrayList<>(recipes.values());
+        List<Recipe> collected = new ArrayList<>(snapshotRecipes());
         CraftingStation next = parent;
         while (next != null) {
-            collected.addAll(next.recipes.values());
+            collected.addAll(next.snapshotRecipes());
             next = next.parent;
         }
 
         return collected;
+    }
+
+    private List<Recipe> snapshotRecipes() {
+        synchronized (recipes) {
+            return new ArrayList<>(recipes.values());
+        }
     }
 
     /**

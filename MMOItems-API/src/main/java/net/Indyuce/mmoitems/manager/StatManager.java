@@ -1,5 +1,11 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import java.util.concurrent.ConcurrentHashMap;
+
+import java.util.Collections;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.element.Element;
@@ -27,8 +33,8 @@ import java.util.function.Predicate;
 import java.util.logging.Level;
 
 public class StatManager {
-    private final Map<String, ItemStat<?, ?>> stats = new LinkedHashMap<>();
-    private final Map<String, StatCategory> categories = new HashMap<>();
+    private final Map<String, ItemStat<?, ?>> stats = Collections.synchronizedMap(new LinkedHashMap<>());
+    private final Map<String, StatCategory> categories = new ConcurrentHashMap<>();
 
     /**
      * If, for whatever reason, a stat needs to change its internal
@@ -36,17 +42,17 @@ public class StatManager {
      * IDs while being separated from the main ItemStat map.
      */
     @BackwardsCompatibility(version = "not_specified")
-    private final Map<String, ItemStat<?, ?>> legacyAliases = new HashMap<>();
+    private final Map<String, ItemStat<?, ?>> legacyAliases = new ConcurrentHashMap<>();
 
     /*
      * These lists are sets of stats collected when the stats are registered for
      * the first time to make their access easier. Check the classes
      * individually to understand better
      */
-    private final List<DoubleStat> numericStats = new ArrayList<>();
-    private final List<ItemRestriction> itemRestrictions = new ArrayList<>();
-    private final List<ConsumableItemInteraction> consumableActions = new ArrayList<>();
-    private final List<PlayerConsumable> playerConsumables = new ArrayList<>();
+    private final List<DoubleStat> numericStats = new CopyOnWriteArrayList<>();
+    private final List<ItemRestriction> itemRestrictions = new CopyOnWriteArrayList<>();
+    private final List<ConsumableItemInteraction> consumableActions = new CopyOnWriteArrayList<>();
+    private final List<PlayerConsumable> playerConsumables = new CopyOnWriteArrayList<>();
 
     /**
      * Load default stats using java reflection, get all public static final
@@ -166,7 +172,9 @@ public class StatManager {
 
     @NotNull
     public Collection<ItemStat<?, ?>> getAll() {
-        return stats.values();
+        synchronized (stats) {
+            return new ArrayList<>(stats.values());
+        }
     }
 
     /**
@@ -231,7 +239,9 @@ public class StatManager {
     }
 
     public void unregisterIf(Predicate<ItemStat<?, ?>> filter) {
-        stats.values().removeIf(filter);
+        synchronized (stats) {
+            stats.values().removeIf(filter);
+        }
         numericStats.removeIf(filter);
         itemRestrictions.removeIf(stat -> filter.test((ItemStat<?, ?>) stat));
         consumableActions.removeIf(stat -> filter.test((ItemStat<?, ?>) stat));

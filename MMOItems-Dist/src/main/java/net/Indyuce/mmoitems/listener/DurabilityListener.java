@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.listener;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.version.Sounds;
 import net.Indyuce.mmoitems.MMOItems;
@@ -67,7 +69,7 @@ public class DurabilityListener implements Listener {
         return Math.min(cap, value);
     }
 
-    private final Map<UUID, Long> lastAttack = new HashMap<>();
+    private final Map<UUID, Long> lastAttack = new ConcurrentHashMap<>();
     private static final long ATTACK_TIMEOUT = 50;
 
     // Safeguard to avoid having the map blow up with time

@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.api.item.NBTItem;
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackCategory;
 import io.lumine.mythic.lib.api.util.ui.FriendlyFeedbackProvider;
@@ -31,7 +33,7 @@ public class TemplateManager implements Reloadable {
      * Bank of item modifiers which can be used anywhere in
      * generation templates to make item generation easier.
      */
-    private final Map<String, ModifierNode> modifierNodes = new HashMap<>();
+    private final Map<String, ModifierNode> modifierNodes = new ConcurrentHashMap<>();
 
     private static final Random RANDOM = new Random();
 

@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.MythicLib;
 import io.lumine.mythic.lib.UtilityMethods;
 import io.lumine.mythic.lib.skill.trigger.TriggerType;
@@ -42,8 +44,8 @@ public class ConfigManager implements Reloadable {
     private ConfigFile loreFormat, dynLore;
 
     // Language
-    private final Map<TriggerType, String> triggerTypeNames = new HashMap<>();
-    private final Map<PotionEffectType, String> potionNames = new HashMap<>();
+    private final Map<TriggerType, String> triggerTypeNames = new ConcurrentHashMap<>();
+    private final Map<PotionEffectType, String> potionNames = new ConcurrentHashMap<>();
 
     // Cached config options
     public boolean replaceMushroomDrops, worldGenEnabled, upgradeRequirementsCheck, keepSoulboundOnDeath, rerollOnItemUpdate, opStatsEnabled, disableRemovedItems;
@@ -55,7 +57,7 @@ public class ConfigManager implements Reloadable {
     public final List<String> opStats = new ArrayList<>();
     public String itemTypeLoreTag, gemStoneLoreTag, defaultTierName;
     public List<Pattern> itemCommandWhitelist = List.of();
-    private final Map<Material, Integer> defaultPickaxePower = new HashMap<>();
+    private final Map<Material, Integer> defaultPickaxePower = new ConcurrentHashMap<>();
 
     private static final List<Runnable> CONFIG_UPDATES = ConfigVersioner.nops(8,
             MMOItems.plugin.getStats()::fixLegacyCustomStatIds,

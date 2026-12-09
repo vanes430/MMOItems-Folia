@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.api;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.MMOItems;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -29,7 +31,7 @@ public class DeathItemsHandler {
     /**
      * Used to store which items must be given back to which player
      */
-    private static final Map<UUID, DeathItemsHandler> PLAYER_INFO = new WeakHashMap<>();
+    private static final Map<UUID, DeathItemsHandler> PLAYER_INFO = new ConcurrentHashMap<>();
 
     /**
      * Instanced when a player dies if some Soulbound items must be kept in the

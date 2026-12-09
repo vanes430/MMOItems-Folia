@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.ConfigFile;
 import net.Indyuce.mmoitems.api.ItemSet;
@@ -12,7 +14,7 @@ import java.util.Map;
 import java.util.logging.Level;
 
 public class SetManager implements Reloadable {
-    private final Map<String, ItemSet> itemSets = new HashMap<>();
+    private final Map<String, ItemSet> itemSets = new ConcurrentHashMap<>();
 
     public SetManager() {
         reload();

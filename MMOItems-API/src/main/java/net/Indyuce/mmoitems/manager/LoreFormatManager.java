@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.util.FileUtils;
 import io.lumine.mythic.lib.util.lang3.Validate;
 import net.Indyuce.mmoitems.ItemStats;
@@ -15,8 +17,8 @@ import java.util.List;
 import java.util.Map;
 
 public class LoreFormatManager implements Reloadable {
-    private final Map<String, List<String>> formats = new HashMap<>();
-    private final Map<String, TooltipTexture> tooltips = new HashMap<>();
+    private final Map<String, List<String>> formats = new ConcurrentHashMap<>();
+    private final Map<String, TooltipTexture> tooltips = new ConcurrentHashMap<>();
 
     public void reload() {
         formats.clear();

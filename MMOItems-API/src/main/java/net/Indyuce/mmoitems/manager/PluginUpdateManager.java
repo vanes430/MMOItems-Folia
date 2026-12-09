@@ -1,5 +1,7 @@
 package net.Indyuce.mmoitems.manager;
 
+import java.util.concurrent.ConcurrentHashMap;
+
 import io.lumine.mythic.lib.util.lang3.Validate;
 import net.Indyuce.mmoitems.MMOItems;
 import net.Indyuce.mmoitems.api.ConfigFile;
@@ -21,7 +23,7 @@ public class PluginUpdateManager {
 	 * The integer as key is used as reference in order to apply an update using
 	 * the update command.
 	 */
-	private final Map<Integer, PluginUpdate> updates = new HashMap<>();
+	private final Map<Integer, PluginUpdate> updates = new ConcurrentHashMap<>();
 
 	public PluginUpdateManager() {
 		register(new PluginUpdate(1,
