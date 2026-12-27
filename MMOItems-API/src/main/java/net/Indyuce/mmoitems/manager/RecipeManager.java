@@ -247,7 +247,7 @@ public class RecipeManager implements Reloadable {
             // Refresh book for online players
             if (book)
                 for (Player player : Bukkit.getOnlinePlayers())
-                    refreshRecipeBook(player);
+                    player.getScheduler().run(MMOItems.plugin, task -> refreshRecipeBook(player), null);
         });
     }
 
